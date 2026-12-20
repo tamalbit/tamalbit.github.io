@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TamalBit</title>
+<meta name="claude:search" content="Sitio web de TamalBit, un estudio de software pequeño de Costa Rica, en inglés, español, japonés, coreano y chino tradicional. Explica su promesa de privacidad (sin cuentas, sin servidores, datos en el aparato), cómo cuida la seguridad, qué información recibe y cómo contactarlo. Diseño en pixel art con la mascota Tamy, un tamalito, sobre fondos azul noche y crema, en español e inglés.">
+<meta name="description" content="TamalBit is a software studio from Costa Rica. Simple apps with no account and no servers: your data stays on your device.">
+<link rel="icon" href="img/logo-tamalbit.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Pixelify Sans";src:url(fonts/pixelify-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Pixelify Sans";src:url(fonts/pixelify-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light dark;
+--noche:#161F36;--crema:#FFF8E7;--masa:#FBB03B;--hoja:#EBCB8B;--amarre:#6B4423;--turq:#35D6DC;--azul:#136A86;--verde:#2F7A3C;
+--bg:light-dark(#FFF8E7,#111828);--card:light-dark(#FFFFFF,#1D2742);--ink:light-dark(#161F36,#FFF8E7);--soft:light-dark(#6B4423,#EBCB8B);--line:light-dark(#EBCB8B,#2B3757);--link:light-dark(#136A86,#35D6DC)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3,.btn{font-family:"Pixelify Sans",ui-rounded,system-ui,sans-serif}
+:root:is([lang=ja],[lang=ko],[lang=zh-Hant]) :is(h1,h2,h3,.btn){font-family:ui-rounded,system-ui,sans-serif;letter-spacing:0}
+:lang(ja) p,:lang(ko) p,:lang(zh-Hant) p{line-break:strict;word-break:normal}
+h1{font-size:clamp(36px,6vw,58px);line-height:1.05;margin:0 0 18px;font-weight:700}
+h2{font-size:clamp(30px,4.4vw,44px);line-height:1.08;margin:0 0 14px;font-weight:700}
+h3{font-size:22px;line-height:1.2;margin:0 0 6px;font-weight:700}
+p{margin:0 0 14px;max-width:62ch}
+a{color:var(--link);text-underline-offset:3px}
+img.px,svg.px{image-rendering:pixelated}
+.num{font-family:ui-rounded,"SF Pro Rounded","Nunito",system-ui,sans-serif;font-weight:800}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.night{background:var(--noche);color:var(--crema);color-scheme:dark}
+.night a{color:var(--turq)}
+.night .soft{color:var(--hoja)}
+.soft{color:var(--soft)}
+.white{background:light-dark(#FFFFFF,#161F36)}
+
+/* header */
+header{position:sticky;top:0;z-index:5;background:var(--noche);color:var(--crema);border-bottom:2px solid #24304F}
+.bar{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:1300px;margin:0 auto}
+.bar>a:first-child{display:flex;flex:none}
+.bar img{height:38px;width:auto}
+nav{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;align-items:center}
+nav a{color:var(--crema);text-decoration:none;font-size:15px;padding:10px 2px}
+nav a:hover{color:var(--turq)}
+.lang{flex:none;position:relative}
+.lang select{appearance:none;background:var(--noche);color:var(--crema);border:2px solid var(--turq);border-radius:10px;font:700 16px/1 ui-rounded,system-ui,sans-serif;min-height:44px;padding:0 34px 0 12px;cursor:pointer}
+.lang::after{content:"";position:absolute;right:13px;top:18px;border:5px solid transparent;border-top-color:var(--turq);pointer-events:none}
+select:focus-visible,a:focus-visible{outline:3px solid var(--masa);outline-offset:2px}
+@media(max-width:860px){nav a.opt{display:none}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .lead{font-size:clamp(18px,2vw,21px);color:var(--hoja)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:14px;font-size:19px;text-decoration:none;font-weight:700}
+.btn.main{background:var(--turq);color:var(--noche)!important}
+.btn.ghost{border:2px solid #3A4766;color:var(--crema)!important}
+.scene{width:100%;height:auto;display:block;border-radius:24px;border:3px solid #24304F}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.scene{order:-1}}
+
+/* promise */
+.promise{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,64px);align-items:start}
+.ledger{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:8px 22px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:16px 0;border-bottom:1px dashed var(--line);align-items:center}
+.row:last-child{border:0}
+.row b{font-weight:700}
+.row small{grid-column:1/-1;color:var(--soft);font-size:15px;line-height:1.45}
+.tag{font:800 15px/1 ui-rounded,system-ui,sans-serif;padding:7px 12px;border-radius:999px;white-space:nowrap}
+.tag.no{background:light-dark(#E8F3E0,#20402A);color:light-dark(#2F7A3C,#8CCB5E)}
+.tag.yes{background:light-dark(#FFEBC7,#4A3713);color:light-dark(#8A5200,#FBB03B)}
+@media(max-width:820px){.promise{grid-template-columns:minmax(0,1fr)}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:34px;counter-reset:s}
+.step{background:var(--bg);border-radius:20px;padding:22px;border:2px solid var(--line)}
+.step .n{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--noche);color:var(--turq);font-size:22px;margin-bottom:14px}
+.step p{font-size:16px;margin:0}
+.sechead{display:flex;gap:24px;align-items:center}
+.sechead img{width:clamp(88px,12vw,132px);height:auto;flex:none}
+@media(max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}.sechead{flex-direction:column;align-items:flex-start}}
+
+/* transparency */
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.fact{background:var(--card);border-radius:20px;padding:24px;border:2px solid var(--line)}
+.fact .big{font-size:clamp(34px,4vw,46px);line-height:1;color:var(--link);display:block;margin-bottom:10px}
+.fact p{font-size:16px;margin:0}
+@media(max-width:860px){.facts{grid-template-columns:minmax(0,1fr)}}
+
+/* apps */
+.apps{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.apps img{width:clamp(140px,22vw,240px);height:auto}
+.steam{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.steam span{background:#24304F;border-radius:999px;padding:8px 14px;font-size:15px;color:var(--hoja)}
+@media(max-width:620px){.apps{grid-template-columns:minmax(0,1fr)}}
+
+/* legal + contact */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px)}
+.doclist{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.doclist li{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.doclist em{font-style:normal;font-size:14px;color:var(--soft)}
+.mail{font:800 clamp(22px,3vw,30px)/1.2 ui-rounded,system-ui,sans-serif;overflow-wrap:anywhere;color:var(--link);text-decoration:none;display:inline-block;margin:6px 0 12px}
+details{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:0 18px;margin-top:10px}
+summary{cursor:pointer;padding:14px 0;font-weight:700;min-height:44px}
+details p{font-size:16px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+
+footer{background:var(--noche);color:var(--hoja);font-size:15px}
+footer .wrap{display:flex;gap:16px 28px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+footer img{height:30px;width:auto}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.twinkle{animation:none!important}}
+.twinkle{animation:tw 2.4s steps(2) infinite}
+.twinkle.b{animation-delay:1.2s}
+@keyframes tw{50%{opacity:.25}}
+</style>
+</head>
+<body>
+<header>
+ <div class="bar">
+  <a href="#inicio" aria-label="TamalBit"><img src="img/logo-tamalbit-horizontal-oscuro.svg" alt="TamalBit" class="px" width="135" height="38"></a>
+  <nav aria-label="Secciones">
+   <a href="#privacidad" class="opt"><span data-t="t1">Privacy</span></a>
+   <a href="#seguridad" class="opt"><span data-t="t2">Security</span></a>
+   <a href="#transparencia" class="opt"><span data-t="t3">Transparency</span></a>
+   <a href="#contacto"><span data-t="t4">Contact</span></a>
+   <label class="lang"><span class="sr" data-t="langlabel">Language</span><select id="lang" aria-label="Language"><option value="en">English</option><option value="es">Español</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh-Hant">繁體中文</option></select></label>
+  </nav>
+ </div>
+</header>
+
+<main>
+<section class="band night" id="inicio">
+ <div class="wrap hero">
+  <div>
+   <h1><span data-t="t5">Small apps that look after what's yours.</span></h1>
+   <p class="lead"><span data-t="t6">TamalBit is a software studio from Costa Rica. We make simple apps for your phone and computer that work with no account and no servers: your data stays on your device.</span></p>
+   <p class="soft"><span data-t="t7">And yes, our mascot is a tamal. Its name is Tamy.</span></p>
+   <div class="btns">
+    <a class="btn main" href="#privacidad"><span data-t="t8">Our promise</span></a>
+    <a class="btn ghost" href="#contacto"><span data-t="t9">Write to us</span></a>
+   </div>
+  </div>
+  <svg class="scene px" viewBox="0 0 120 80" shape-rendering="crispEdges" role="img" aria-labelledby="scene-t">
+   <title id="scene-t" data-t="scene">Tamy, a pixel-art tamal, celebrates next to a phone with a padlock, under a night sky with volcanoes</title>
+   <rect width="120" height="80" fill="#161F36"/>
+   <rect y="30" width="120" height="14" fill="#1A2440"/>
+   <rect y="44" width="120" height="10" fill="#1E2A4A"/>
+   <g fill="#FFF8E7"><rect x="8" y="7" width="1" height="1"/><rect x="31" y="4" width="1" height="1"/><rect x="52" y="12" width="1" height="1"/><rect x="66" y="5" width="1" height="1"/><rect x="88" y="9" width="1" height="1"/><rect x="111" y="6" width="1" height="1"/><rect x="19" y="20" width="1" height="1"/><rect x="99" y="22" width="1" height="1"/><rect x="44" y="24" width="1" height="1"/></g>
+   <g fill="#35D6DC" class="twinkle"><rect x="14" y="12" width="1" height="3"/><rect x="13" y="13" width="3" height="1"/><rect x="78" y="15" width="1" height="3"/><rect x="77" y="16" width="3" height="1"/></g>
+   <g fill="#35D6DC" class="twinkle b"><rect x="40" y="6" width="1" height="3"/><rect x="39" y="7" width="3" height="1"/><rect x="104" y="14" width="1" height="3"/><rect x="103" y="15" width="3" height="1"/></g>
+   <g fill="#FFF8E7"><rect x="92" y="4" width="6" height="8"/><rect x="91" y="5" width="8" height="6"/></g>
+   <g fill="#161F36"><rect x="95" y="4" width="4" height="7"/><rect x="94" y="5" width="5" height="5"/></g>
+   <path fill="#243256" d="M0 50h10v-2h4v-3h4v-3h3v-3h3v-3h4v3h3v3h3v3h4v3h4v2h8v-1h6v-3h4v-3h3v-3h3v-4h4v4h3v3h3v3h4v3h6v1h10v-2h6v-3h4v-2h4v2h4v3h4v34H0z"/>
+   <path fill="#2E3E66" d="M26 36h4v3h-2v2h-2zM74 33h4v4h-2v2h-2z"/>
+   <path fill="#2F7A3C" d="M0 58h14v-2h10v-2h16v2h12v2h12v-2h14v-2h18v2h12v2h12v22H0z"/>
+   <path fill="#4FA447" d="M0 66h18v-2h20v-2h22v2h18v2h16v-2h26v18H0z"/>
+   <path fill="#8CCB5E" d="M0 74h120v6H0z"/>
+   <g transform="translate(74 30)">
+    <rect x="1" y="0" width="22" height="40" fill="#0D1426"/><rect x="0" y="1" width="24" height="38" fill="#0D1426"/>
+    <rect x="2" y="3" width="20" height="33" fill="#136A86"/>
+    <rect x="9" y="1" width="6" height="1" fill="#2B3757"/>
+    <rect x="2" y="3" width="20" height="2" fill="#1B8FB4"/>
+    <g fill="#FFF8E7"><rect x="8" y="10" width="8" height="2"/><rect x="7" y="12" width="2" height="5"/><rect x="15" y="12" width="2" height="5"/></g>
+    <rect x="5" y="17" width="14" height="12" fill="#FBB03B"/><rect x="5" y="17" width="14" height="2" fill="#FFD067"/>
+    <rect x="11" y="21" width="2" height="5" fill="#6B4423"/><rect x="10" y="21" width="4" height="2" fill="#6B4423"/>
+    <rect x="4" y="31" width="16" height="2" fill="#35D6DC"/>
+    <rect x="0" y="40" width="24" height="2" fill="#1E5A2A"/>
+   </g>
+   <image href="img/tamy-celebra.svg" x="18" y="22" width="56" height="56"/>
+  </svg>
+ </div>
+</section>
+
+<section class="band" id="privacidad">
+ <div class="wrap promise">
+  <div>
+   <h2><span data-t="t10">What does TamalBit know about you? Almost nothing.</span></h2>
+   <p><span data-t="t11">Privacy isn't a setting hidden in a menu: it's how our apps are built from day one. There's no server of ours holding your things, so there's nothing on our side to leak, sell or lose.</span></p>
+   <p class="soft"><span data-t="t12">Each app will have its own privacy policy, clear and in your language, before it reaches the stores.</span></p>
+  </div>
+  <div class="ledger" id="ledger"></div>
+ </div>
+</section>
+
+<section class="band white" id="seguridad">
+ <div class="wrap">
+  <div class="sechead">
+   <img src="img/tamy-atento.svg" alt="" class="px" width="132" height="132">
+   <div>
+    <h2><span data-t="t13">Security is checked before every release.</span></h2>
+    <p style="margin:0"><span data-t="t14">We're a small team, so we follow a fixed process that doesn't skip steps.</span></p>
+   </div>
+  </div>
+  <div class="steps" id="steps"></div>
+ </div>
+</section>
+
+<section class="band" id="transparencia">
+ <div class="wrap">
+  <h2><span data-t="t15">We tell you how we work.</span></h2>
+  <p><span data-t="t16">No fine print: this is who we are and what this site does.</span></p>
+  <div class="facts" id="facts"></div>
+ </div>
+</section>
+
+<section class="band night" id="apps">
+ <div class="wrap apps">
+  <img src="img/tamy-dormido.svg" alt="" class="px" width="240" height="240">
+  <div>
+   <h2><span data-t="t17">Our apps are still steaming.</span></h2>
+   <p><span data-t="t18">Like a good tamal, we're cooking them slowly. Once they're out on the App Store and Google Play, you'll find them here, each with its privacy policy and terms.</span></p>
+   <div class="steam"><span>iPhone</span><span>iPad</span><span>Mac</span><span>Android</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="contacto">
+ <div class="wrap two">
+  <div id="legal">
+   <h2><span data-t="t19">Legal documents</span></h2>
+   <p class="soft"><span data-t="t20">Each app's documents appear here the day it's published, in the app's languages.</span></p>
+   <details id="aviso">
+    <summary><span data-t="t21">Privacy notice for this website</span></summary>
+    <p><span data-t="t22">This site uses no cookies, analytics, ads, or third-party fonts or scripts, and has no forms. If you email us, we use your message only to reply and keep it for up to two years. The service that hosts this site may keep technical logs, such as your IP address, for security. To ask for access to or deletion of your data, write to us.</span></p>
+   </details>
+   <ul class="doclist">
+    <li><span data-t="t23">Privacy policy for each app</span><em><span data-t="t24">At launch</span></em></li>
+    <li><span data-t="t25">Terms of use for each app</span><em><span data-t="t26">At launch</span></em></li>
+   </ul>
+  </div>
+  <div>
+   <h2><span data-t="t27">Get in touch</span></h2>
+   <p><span data-t="t28">Questions, ideas, a security issue or a translation mistake: it all goes to one inbox and a person reads it.</span></p>
+   <a class="mail" href="mailto:contact@tamalbit.com">contact@tamalbit.com</a>
+   <p class="soft"><span data-t="t29">We reply in English or Spanish, usually within a few business days. You're welcome to write in your own language.</span></p>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="band" style="padding-block:28px">
+ <div class="wrap">
+  <img src="img/logo-tamalbit-horizontal-oscuro.svg" alt="TamalBit" class="px" width="107" height="30">
+  <span><span class="num">© 2026</span> TamalBit · <span data-t="t30">Made in Costa Rica</span></span>
+  <a href="#aviso" style="color:var(--turq)"><span data-t="t31">Site privacy</span></a>
+ </div>
+</footer>
+
+<script>
+{
+const DATA={"D": {"en": {"t1": "Privacy", "t2": "Security", "t3": "Transparency", "t4": "Contact", "t5": "Small apps that look after what's yours.", "t6": "TamalBit is a software studio from Costa Rica. We make simple apps for your phone and computer that work with no account and no servers: your data stays on your device.", "t7": "And yes, our mascot is a tamal. Its name is Tamy.", "t8": "Our promise", "t9": "Write to us", "t10": "What does TamalBit know about you? Almost nothing.", "t11": "Privacy isn't a setting hidden in a menu: it's how our apps are built from day one. There's no server of ours holding your things, so there's nothing on our side to leak, sell or lose.", "t12": "Each app will have its own privacy policy, clear and in your language, before it reaches the stores.", "t13": "Security is checked before every release.", "t14": "We're a small team, so we follow a fixed process that doesn't skip steps.", "t15": "We tell you how we work.", "t16": "No fine print: this is who we are and what this site does.", "t17": "Our apps are still steaming.", "t18": "Like a good tamal, we're cooking them slowly. Once they're out on the App Store and Google Play, you'll find them here, each with its privacy policy and terms.", "t19": "Legal documents", "t20": "Each app's documents appear here the day it's published, in the app's languages.", "t21": "Privacy notice for this website", "t22": "This site uses no cookies, analytics, ads, or third-party fonts or scripts, and has no forms. If you email us, we use your message only to reply and keep it for up to two years. The service that hosts this site may keep technical logs, such as your IP address, for security. To ask for access to or deletion of your data, write to us.", "t23": "Privacy policy for each app", "t24": "At launch", "t25": "Terms of use for each app", "t26": "At launch", "t27": "Get in touch", "t28": "Questions, ideas, a security issue or a translation mistake: it all goes to one inbox and a person reads it.", "t29": "We reply in English or Spanish, usually within a few business days. You're welcome to write in your own language.", "t30": "Made in Costa Rica", "t31": "Site privacy", "scene": "Tamy, a pixel-art tamal, celebrates next to a phone with a padlock, under a night sky with volcanoes", "langlabel": "Language"}, "es": {"t1": "Privacidad", "t2": "Seguridad", "t3": "Transparencia", "t4": "Contacto", "t5": "Apps pequeñas que cuidan lo tuyo.", "t6": "TamalBit es un estudio de software de Costa Rica. Hacemos apps sencillas para tu teléfono y tu computadora que funcionan sin cuenta y sin servidores: tus datos se quedan en tu aparato.", "t7": "Y sí, nuestra mascota es un tamal. Se llama Tamy.", "t8": "Nuestra promesa", "t9": "Escríbenos", "t10": "¿Qué sabe TamalBit de ti? Casi nada.", "t11": "La privacidad no es una opción escondida en un menú: es como están hechas nuestras apps desde el primer día. No hay un servidor nuestro guardando tus cosas, así que no hay nada nuestro que se pueda filtrar, vender o perder.", "t12": "Cada app tendrá su propia política de privacidad, clara y en tu idioma, antes de salir a las tiendas.", "t13": "La seguridad se revisa antes de cada versión.", "t14": "Somos pocos, así que trabajamos con un proceso fijo que no se salta pasos.", "t15": "Te decimos cómo trabajamos.", "t16": "Sin letra pequeña: esto es lo que somos y lo que hace este sitio.", "t17": "Nuestras apps todavía están en la olla.", "t18": "Como un buen tamal, las estamos cocinando con calma. Cuando estén publicadas en App Store y Google Play, las vas a encontrar aquí, cada una con su política de privacidad y sus términos.", "t19": "Documentos legales", "t20": "Los documentos de cada app aparecen aquí el día que se publica, en los idiomas de la app.", "t21": "Aviso de privacidad de este sitio", "t22": "Este sitio no usa cookies, analítica, publicidad ni fuentes o scripts de terceros, y no tiene formularios. Si nos escribes al correo, usamos tu mensaje solo para responderte y lo guardamos hasta dos años. El servicio que aloja el sitio puede guardar registros técnicos, como tu dirección IP, por seguridad. Para pedir acceso o borrado de tus datos, escríbenos.", "t23": "Política de privacidad de cada app", "t24": "Al publicarse", "t25": "Términos de uso de cada app", "t26": "Al publicarse", "t27": "Hablemos", "t28": "Preguntas, ideas, un problema de seguridad o un error en una traducción: todo llega al mismo correo y lo lee una persona.", "t29": "Respondemos en inglés o español, normalmente en pocos días hábiles. Puedes escribirnos en tu idioma.", "t30": "Hecho en Costa Rica", "t31": "Privacidad de este sitio", "scene": "Tamy, un tamalito en pixel art, celebra junto a un teléfono con un candado, bajo un cielo nocturno con volcanes", "langlabel": "Language"}, "ja": {"t1": "プライバシー", "t2": "セキュリティ", "t3": "透明性", "t4": "お問い合わせ", "t5": "あなたのものを大切にする、小さなアプリ。", "t6": "TamalBit はコスタリカのソフトウェアスタジオです。アカウントもサーバーも使わない、スマートフォンとパソコン向けのシンプルなアプリを作っています。データはあなたの端末に残ります。", "t7": "そして、マスコットはタマル（中米のちまきのような料理）。名前は Tamy です。", "t8": "私たちの約束", "t9": "メールする", "t10": "TamalBit はあなたについて何を知っている？ほとんど何も。", "t11": "プライバシーはメニューの奥に隠れた設定ではありません。最初からアプリの作り方そのものです。あなたのデータを保管する私たちのサーバーはないので、こちら側から漏れたり、売られたり、失われたりするものはありません。", "t12": "各アプリは、ストアに出る前に、わかりやすくあなたの言語で書かれたプライバシーポリシーを用意します。", "t13": "リリースのたびにセキュリティを確認します。", "t14": "小さなチームなので、手順を飛ばさない決まったプロセスで進めています。", "t15": "私たちの働き方をお伝えします。", "t16": "細かい文字はありません。私たちが何者か、このサイトが何をするかをお見せします。", "t17": "アプリはまだ蒸している最中です。", "t18": "おいしいタマルのように、じっくり作っています。App Store と Google Play で公開されたら、プライバシーポリシーと利用規約とともにここに掲載します。", "t19": "法的文書", "t20": "各アプリの文書は、公開日にアプリの対応言語でここに掲載します。", "t21": "このサイトのプライバシー通知", "t22": "このサイトはクッキー、アクセス解析、広告、第三者のフォントやスクリプトを使っておらず、入力フォームもありません。メールをいただいた場合、その内容は返信のためだけに使い、最長2年間保管します。サイトをホストするサービスが、セキュリティのために IP アドレスなどの技術的な記録を保存することがあります。データの開示や削除をご希望の場合は、メールでご連絡ください。", "t23": "各アプリのプライバシーポリシー", "t24": "公開時", "t25": "各アプリの利用規約", "t26": "公開時", "t27": "お問い合わせ", "t28": "質問、アイデア、セキュリティの問題、翻訳の誤りなど、すべて同じメールに届き、人が読みます。", "t29": "返信は英語またはスペイン語で、通常は数営業日以内です。日本語でのお問い合わせも歓迎します。", "t30": "コスタリカ製", "t31": "サイトのプライバシー", "scene": "ピクセルアートのタマル Tamy が、南京錠のついたスマートフォンの横で、火山の見える夜空の下で喜んでいます", "langlabel": "Language"}, "ko": {"t1": "개인정보", "t2": "보안", "t3": "투명성", "t4": "문의", "t5": "당신의 것을 지켜 주는 작은 앱.", "t6": "TamalBit은 코스타리카의 소프트웨어 스튜디오입니다. 계정도 서버도 없이 작동하는 휴대폰과 컴퓨터용 간단한 앱을 만듭니다. 데이터는 당신의 기기에 남습니다.", "t7": "그리고 네, 마스코트는 타말(중미의 전통 음식)이에요. 이름은 Tamy입니다.", "t8": "우리의 약속", "t9": "메일 보내기", "t10": "TamalBit은 당신에 대해 무엇을 알까요? 거의 아무것도요.", "t11": "개인정보 보호는 메뉴 속에 숨겨진 설정이 아닙니다. 처음부터 앱을 만드는 방식입니다. 당신의 데이터를 보관하는 우리 서버가 없으니, 우리 쪽에서 유출되거나 팔리거나 사라질 것도 없습니다.", "t12": "각 앱은 스토어에 나오기 전에, 이해하기 쉽고 당신의 언어로 된 개인정보 처리방침을 갖춥니다.", "t13": "출시할 때마다 보안을 점검합니다.", "t14": "작은 팀이기에, 단계를 건너뛰지 않는 정해진 절차를 따릅니다.", "t15": "우리가 일하는 방식을 알려 드립니다.", "t16": "깨알 같은 글씨는 없습니다. 우리가 누구인지, 이 사이트가 무엇을 하는지 보여 드립니다.", "t17": "앱은 아직 찜기 속에 있어요.", "t18": "맛있는 타말처럼 천천히 만들고 있습니다. App Store와 Google Play에 출시되면 개인정보 처리방침과 이용약관과 함께 여기에서 보실 수 있습니다.", "t19": "법적 문서", "t20": "각 앱의 문서는 출시일에 앱이 지원하는 언어로 여기에 게시됩니다.", "t21": "이 사이트의 개인정보 안내", "t22": "이 사이트는 쿠키, 분석 도구, 광고, 제3자 글꼴이나 스크립트를 사용하지 않으며 입력 양식도 없습니다. 이메일을 보내 주시면 답장을 위해서만 사용하고 최대 2년간 보관합니다. 사이트를 호스팅하는 서비스가 보안을 위해 IP 주소 같은 기술 기록을 보관할 수 있습니다. 데이터 열람이나 삭제를 원하시면 이메일로 알려 주세요.", "t23": "각 앱의 개인정보 처리방침", "t24": "출시 시", "t25": "각 앱의 이용약관", "t26": "출시 시", "t27": "문의하기", "t28": "질문, 아이디어, 보안 문제, 번역 오류 등 모두 같은 메일함으로 오고 사람이 직접 읽습니다.", "t29": "답장은 영어 또는 스페인어로, 보통 영업일 기준 며칠 이내에 드립니다. 한국어로 보내셔도 괜찮습니다.", "t30": "코스타리카에서 만듦", "t31": "사이트 개인정보", "scene": "픽셀 아트 타말 Tamy가 화산이 보이는 밤하늘 아래, 자물쇠가 있는 휴대폰 옆에서 기뻐하고 있습니다", "langlabel": "Language"}, "zh-Hant": {"t1": "隱私", "t2": "安全", "t3": "透明", "t4": "聯絡", "t5": "守護你所有的小小 App。", "t6": "TamalBit 是來自哥斯大黎加的軟體工作室。我們為手機和電腦打造簡單的 App，不需要帳號、也沒有伺服器：你的資料留在你的裝置上。", "t7": "沒錯，我們的吉祥物是一顆塔馬爾粽（中美洲的傳統料理），名叫 Tamy。", "t8": "我們的承諾", "t9": "寫信給我們", "t10": "TamalBit 知道你什麼？幾乎什麼都不知道。", "t11": "隱私不是藏在選單裡的設定，而是我們從第一天起打造 App 的方式。我們沒有伺服器保存你的東西，所以我們這邊沒有任何東西會外洩、被賣掉或遺失。", "t12": "每款 App 上架前，都會有清楚、以你的語言撰寫的隱私權政策。", "t13": "每次發布前都會檢查安全性。", "t14": "我們是小團隊，所以依照固定流程進行，不跳過任何步驟。", "t15": "我們告訴你我們如何工作。", "t16": "沒有小字：這就是我們，以及這個網站做的事。", "t17": "我們的 App 還在蒸籠裡。", "t18": "就像一顆好粽子，我們慢慢地蒸。等它們在 App Store 和 Google Play 上架後，你會在這裡看到，附上各自的隱私權政策和使用條款。", "t19": "法律文件", "t20": "每款 App 的文件會在上架當天，以該 App 支援的語言公布於此。", "t21": "本網站隱私權聲明", "t22": "本網站不使用 Cookie、分析工具、廣告，也不使用第三方字型或腳本，且沒有任何表單。若你寄信給我們，我們只會用來回覆你，並最多保存兩年。代管本網站的服務可能會為了安全保存技術紀錄，例如你的 IP 位址。如需查閱或刪除你的資料，請寫信給我們。", "t23": "各 App 的隱私權政策", "t24": "上架時", "t25": "各 App 的使用條款", "t26": "上架時", "t27": "聯絡我們", "t28": "問題、點子、安全問題或翻譯錯誤：全都寄到同一個信箱，由真人閱讀。", "t29": "我們以英文或西班牙文回覆，通常在幾個工作天內。也歡迎用中文寫信給我們。", "t30": "哥斯大黎加製造", "t31": "網站隱私", "scene": "像素風的塔馬爾粽 Tamy 在有火山的夜空下，站在一支有鎖頭的手機旁慶祝", "langlabel": "Language"}}, "LEDGER": [{"en": ["Your account", "None", "Open the app and use it. No sign-up, no password, no email."], "es": ["Tu cuenta", "No existe", "Abres la app y la usas. Sin registro, sin contraseña, sin correo."], "ja": ["アカウント", "なし", "アプリを開いてすぐ使えます。登録もパスワードもメールアドレスも不要です。"], "ko": ["계정", "없음", "앱을 열고 바로 사용하세요. 가입도, 비밀번호도, 이메일도 필요 없습니다."], "zh": ["帳號", "沒有", "打開 App 就能用。不用註冊、不用密碼、不用 Email。"], "t": "no"}, {"en": ["Your data", "On your device", "What you save stays on your phone or Mac. You control the backups."], "es": ["Tus datos", "En tu aparato", "Lo que guardas se queda en tu teléfono o tu Mac. Los respaldos los controlas tú."], "ja": ["データ", "あなたの端末に", "保存したものはスマートフォンや Mac に残ります。バックアップはあなたが管理します。"], "ko": ["데이터", "당신의 기기에", "저장한 내용은 휴대폰이나 Mac에 남습니다. 백업은 당신이 관리합니다."], "zh": ["資料", "在你的裝置上", "你存的東西留在你的手機或 Mac 上，備份由你掌控。"], "t": "no"}, {"en": ["Analytics and tracking", "None", "We don't track what you tap or how much you use the app."], "es": ["Analítica y rastreo", "Nada", "No medimos qué tocas ni cuánto usas la app."], "ja": ["解析とトラッキング", "なし", "どこをタップしたか、どれだけ使ったかは記録しません。"], "ko": ["분석 및 추적", "없음", "무엇을 누르는지, 얼마나 사용하는지 추적하지 않습니다."], "zh": ["分析與追蹤", "沒有", "我們不追蹤你點了什麼，也不記錄你用了多久。"], "t": "no"}, {"en": ["Ads and data sales", "Never", "There are no ads, and we have no data of yours to sell."], "es": ["Anuncios y venta de datos", "Nunca", "No hay anuncios y no tenemos datos tuyos que vender."], "ja": ["広告とデータ販売", "一切なし", "広告はなく、販売できるあなたのデータも持っていません。"], "ko": ["광고 및 데이터 판매", "절대 없음", "광고가 없고, 팔 수 있는 당신의 데이터도 없습니다."], "zh": ["廣告與資料販售", "絕不", "沒有廣告，我們也沒有你的資料可賣。"], "t": "no"}, {"en": ["What we do receive", "Your emails", "Only if you write to us. We use them to reply and keep them for up to two years."], "es": ["Lo que sí recibimos", "Tus correos", "Solo si nos escribes. Los usamos para responderte y los guardamos hasta dos años."], "ja": ["受け取るもの", "あなたのメール", "メールをいただいた場合のみ。返信に使い、最長2年間保管します。"], "ko": ["받는 것", "당신의 이메일", "메일을 보내신 경우에만요. 답장에 사용하고 최대 2년간 보관합니다."], "zh": ["我們會收到的", "你的來信", "只有你寫信給我們時。我們用來回覆你，最多保存兩年。"], "t": "yes"}], "STEPS": [{"en": ["Few permissions", "Each app asks only for the permissions a feature needs, and tells you why."], "es": ["Pocos permisos", "Cada app pide solo los permisos que una función necesita, y te explica para qué."], "ja": ["最小限の権限", "各アプリは機能に必要な権限だけを求め、その理由を説明します。"], "ko": ["최소한의 권한", "각 앱은 기능에 필요한 권한만 요청하고, 그 이유를 알려 드립니다."], "zh": ["最少權限", "每款 App 只要求功能需要的權限，並告訴你原因。"]}, {"en": ["Code review", "No change goes in without a quality review and a security review."], "es": ["Revisión de código", "Ningún cambio entra sin una revisión de calidad y otra de seguridad."], "ja": ["コードレビュー", "品質と安全性の両方のレビューを通らない変更は入りません。"], "ko": ["코드 리뷰", "품질 검토와 보안 검토를 거치지 않은 변경은 반영되지 않습니다."], "zh": ["程式碼審查", "每項變更都要通過品質審查和安全審查。"]}, {"en": ["Tested on real devices", "We test every version on iPhone, Mac and Android before release."], "es": ["Pruebas en aparatos reales", "Probamos cada versión en iPhone, Mac y Android antes de publicarla."], "ja": ["実機でテスト", "リリース前に、すべてのバージョンを iPhone、Mac、Android でテストします。"], "ko": ["실제 기기 테스트", "출시 전 모든 버전을 iPhone, Mac, Android에서 테스트합니다."], "zh": ["真機測試", "每個版本發布前，都會在 iPhone、Mac 和 Android 上測試。"]}, {"en": ["Reports handled", "If you find a security issue, write to us and it goes to the top of the list."], "es": ["Avisos atendidos", "Si encuentras un problema de seguridad, escríbenos y lo tratamos primero."], "ja": ["報告に対応", "セキュリティの問題を見つけたらご連絡ください。最優先で対応します。"], "ko": ["신고 처리", "보안 문제를 발견하면 알려 주세요. 가장 먼저 처리합니다."], "zh": ["回報處理", "如果你發現安全問題，請寫信給我們，我們會優先處理。"]}], "FACTS": [{"big": "CR", "en": "We are a small, independent studio in Costa Rica, covered by local law such as Data Protection Law 8968.", "es": "Somos un estudio pequeño e independiente en Costa Rica. Respondemos a las leyes de aquí, como la Ley 8968 de protección de datos.", "ja": "コスタリカの小さな独立スタジオです。個人情報保護法（法律第8968号）など現地の法律に従っています。", "ko": "코스타리카의 작은 독립 스튜디오입니다. 개인정보보호법(법률 제8968호) 등 현지 법을 따릅니다.", "zh": "我們是哥斯大黎加的小型獨立工作室，遵守當地法律，例如第 8968 號個人資料保護法。"}, {"big": "0", "en": "Cookies, trackers and third-party scripts on this site. Even the fonts load from here, not from Google.", "es": "Cookies, rastreadores y scripts de terceros en este sitio. Las letras se cargan desde aquí mismo, no desde Google.", "ja": "このサイトのクッキー、トラッカー、第三者スクリプトの数。フォントも Google からではなく、このサイトから読み込みます。", "ko": "이 사이트의 쿠키, 추적기, 제3자 스크립트 수. 글꼴도 Google이 아닌 이 사이트에서 불러옵니다.", "zh": "本網站的 Cookie、追蹤器和第三方腳本數量。連字型都從本站載入，不經過 Google。"}, {"big": "1", "en": "Inbox for everything: contact@tamalbit.com. No support bots, no forms that store your data.", "es": "Correo para todo: contact@tamalbit.com. Sin bots de atención ni formularios que guarden tus datos.", "ja": "すべての窓口はひとつ：contact@tamalbit.com。サポートボットも、データを保存するフォームもありません。", "ko": "모든 문의는 하나의 메일로: contact@tamalbit.com. 상담 봇도, 데이터를 저장하는 양식도 없습니다.", "zh": "所有事情一個信箱：contact@tamalbit.com。沒有客服機器人，也沒有會存你資料的表單。"}]};
+const {D,LEDGER,STEPS,FACTS}=DATA;
+const K={'zh-Hant':'zh'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sel=document.getElementById('lang');
+const render=l=>{
+ const d=D[l],k=K[l]||l;
+ document.documentElement.lang=l;sel.value=l;
+ document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=d[e.dataset.t]});
+ document.getElementById('ledger').innerHTML=LEDGER.map(r=>{const [a,b,c]=r[k];return `<div class="row"><b>${esc(a)}</b><span class="tag ${r.t}">${esc(b)}</span><small>${esc(c)}</small></div>`}).join('');
+ document.getElementById('steps').innerHTML=STEPS.map((s,i)=>{const [a,b]=s[k];return `<div class="step"><span class="n num">${i+1}</span><h3>${esc(a)}</h3><p>${esc(b)}</p></div>`}).join('');
+ document.getElementById('facts').innerHTML=FACTS.map(f=>`<div class="fact"><span class="big num">${esc(f.big)}</span><p>${esc(f[k])}</p></div>`).join('');
+};
+sel.addEventListener('change',()=>render(sel.value));
+render('en');
+}
+</script>
+</body>
+</html>
